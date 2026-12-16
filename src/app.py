@@ -1,11 +1,15 @@
+import os
+
 import mlflow
 import mlflow.sklearn
 import pandas as pd
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-mlflow.set_tracking_uri("sqlite:///mlflow.db")
-MODEL_URI = "runs:/e87a7745fdbb4d5ea79a6b76ef3a23ec/model"
+mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db"))
+MODEL_URI = os.getenv(
+    "MODEL_URI", "runs:/e87a7745fdbb4d5ea79a6b76ef3a23ec/model"
+)
 FEATURES = ["PULocationID", "DOLocationID", "trip_distance"]
 
 model = mlflow.sklearn.load_model(MODEL_URI)  # loaded once, at startup
