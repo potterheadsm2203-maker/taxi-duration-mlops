@@ -8,7 +8,8 @@ from pydantic import BaseModel
 
 mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db"))
 MODEL_URI = os.getenv(
-    "MODEL_URI", "runs:/e87a7745fdbb4d5ea79a6b76ef3a23ec/model"
+    "MODEL_URI",
+    "mlruns/1/models/m-2f554f37d0fb4769ad0f33566e99d4ef/artifacts"
 )
 FEATURES = ["PULocationID", "DOLocationID", "trip_distance"]
 
